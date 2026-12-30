@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Govt. College of Engineering and Technology, Jammu - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <img src="https://directorcollegesjk.in/collegepics/f8c920eb-945b-4241-99ac-1ca3b306294d.jpg" alt="GCET Logo" id="logo">
+        <div id="college-name">
+            <h1>Govt. College of Engineering and Technology, Jammu</h1>
+            <p>(Autonomous College)</p>
+            <div class="header-actions" style="align-items: center;">
+                <a href="login.html" class="btn">Student Login</a>
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">&#9790;</button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="faculty.html">Faculty</a></li>
+            <li><a href="students.html">Students</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="admission.html">Admission</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin_login.php" class="nav-admin-link">Admin Sign In</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero">
+        <div id="hero-overlay"></div>
+        <div id="hero-content">
+            <h2>Welcome to GCET Jammu</h2>
+            <p>Learn | Build | Grow</p>
+            <div class="hero-buttons">
+                <a href="admission.html" class="btn">Apply for Admission</a>
+                <a href="about.html" class="btn" style="background-color: #ffffff; color: #800000;">Explore Campus</a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- Institutional Overview -->
+        <section id="our-college">
+            <h3>Our College</h3>
+            <div class="title-underline"></div>
+            <p>
+                Government College of Engineering and Technology, Jammu is a premier autonomous technical institution dedicated to fostering academic excellence, hands-on engineering innovation, and industry-ready leadership across Jammu &amp; Kashmir.
+            </p>
+            <a href="about.html" class="btn">Know More</a>
+        </section>
+
+        <!-- Key Highlights Strip (3 Even Columns) -->
+        <section class="home-stats-grid">
+            <div class="stat-card">
+                <div class="stat-num">1994</div>
+                <div class="stat-label">Year Established</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">5</div>
+                <div class="stat-label">B.Tech Programs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">AICTE</div>
+                <div class="stat-label">Approved Institution</div>
+            </div>
+        </section>
+
+        <!-- Academic Departments (5 Core Engineering Branches, Centered Bottom Row) -->
+        <section class="home-section">
+            <h3 class="section-heading">Academic Departments</h3>
+            <div class="title-underline"></div>
+            <div class="home-dept-grid">
+                <div class="dept-card">
+                    <h4>Computer Science &amp; Engineering</h4>
+                    <p>Focused on software engineering, algorithms, data science, artificial intelligence, and full-stack systems.</p>
+                </div>
+                <div class="dept-card">
+                    <h4>Electronics &amp; Comm. Engineering</h4>
+                    <p>Specializing in VLSI design, embedded systems, digital signal processing, and wireless communication.</p>
+                </div>
+                <div class="dept-card">
+                    <h4>Mechanical Engineering</h4>
+                    <p>Covering thermodynamics, manufacturing technology, CAD/CAM design, and robotics engineering.</p>
+                </div>
+                <div class="dept-card">
+                    <h4>Civil Engineering</h4>
+                    <p>Dedicated to structural engineering, geotechnical analysis, transportation, and sustainable infrastructure.</p>
+                </div>
+                <div class="dept-card">
+                    <h4>Electrical Engineering</h4>
+                    <p>Focusing on power systems, renewable energy grids, control systems, and electrical machines.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Notices & Quick Links -->
+        <section class="home-info-grid">
+            <div class="info-panel">
+                <h3>Latest Notices &amp; Announcements</h3>
+                <ul class="notice-list">
+                    <li>
+                        <span class="notice-date">NEW</span>
+                        <strong>B.Tech 3rd Semester Mid-Term Assessment</strong> — Timetable and guidelines updated on the Student Portal.
+                    </li>
+                    <li>
+                        <span class="notice-date">NOTICE</span>
+                        <strong>Startup Cell &amp; IIC Innovation Workshop</strong> — Registrations open for student teams at GCET Jammu.
+                    </li>
+                    <li>
+                        <span class="notice-date">ADMISSION</span>
+                        <strong>2026 Undergraduate Admissions</strong> — Online application forms are now open for all B.Tech branches.
+                    </li>
+                    <li>
+                        <span class="notice-date">EVENT</span>
+                        <strong>Annual Technical &amp; Cultural Fest</strong> — Call for student coordinators and club proposals.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="info-panel">
+                <h3>Quick Links</h3>
+                <div class="quick-links-list">
+                    <a href="register.html" class="quick-link-item">&#128221; New Student Registration</a>
+                    <a href="login.html" class="quick-link-item">&#128274; Student Portal Login</a>
+                    <a href="admission.html" class="quick-link-item">&#128221; Online Admission Form</a>
+                    <a href="faculty.html" class="quick-link-item">&#128104;&#8205;&#127979; Departmental Faculty Directory</a>
+                    <a href="students.html" class="quick-link-item">&#127891; Student Corner &amp; Committees</a>
+                    <a href="gallery.html" class="quick-link-item">&#128247; Campus Photo Gallery</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 GCET Jammu. All Rights Reserved.
+    </footer>
+    <script src="js/validation.js"></script>
+</body>
+</html>

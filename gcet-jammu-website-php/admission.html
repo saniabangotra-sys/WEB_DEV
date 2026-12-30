@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Admission Form - GCET Jammu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <img src="https://directorcollegesjk.in/collegepics/f8c920eb-945b-4241-99ac-1ca3b306294d.jpg" alt="GCET Logo" id="logo">
+        <div id="college-name">
+            <h1>Govt. College of Engineering and Technology, Jammu</h1>
+            <p>(Autonomous College)</p>
+            <div class="header-actions" style="align-items: center;">
+                <a href="login.html" class="btn">Student Login</a>
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">&#9790;</button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="faculty.html">Faculty</a></li>
+            <li><a href="students.html">Students</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="admission.html" class="active">Admission</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin_login.php" class="nav-admin-link">Admin Sign In</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h2 class="page-title">Student Admission Form</h2>
+        <div class="title-underline"></div>
+
+        <div class="form-card">
+            <form action="process_admission.php" method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullname">Full Name <span>*</span></label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth <span>*</span></label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email <span>*</span></label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Course Applied For <span>*</span></label>
+                        <select id="course" name="course" required>
+                            <option value="">-- Select Course --</option>
+                            <option value="CSE">B.Tech - Computer Science &amp; Engineering</option>
+                            <option value="ECE">B.Tech - Electronics &amp; Comm. Engineering</option>
+                            <option value="ME">B.Tech - Mechanical Engineering</option>
+                            <option value="CE">B.Tech - Civil Engineering</option>
+                            <option value="EE">B.Tech - Electrical Engineering</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number <span>*</span></label>
+                        <input type="tel" id="mobile" name="mobile" placeholder="Enter mobile number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address <span>*</span></label>
+                        <input type="text" id="address" name="address" placeholder="Enter your address" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Gender <span>*</span></label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="gender" value="male" required> Male</label>
+                            <label><input type="radio" name="gender" value="female"> Female</label>
+                            <label><input type="radio" name="gender" value="other"> Other</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Submit</button>
+                    <button type="reset" class="btn-reset">Reset</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 GCET Jammu. All Rights Reserved.
+    </footer>
+    <script src="js/validation.js"></script>
+</body>
+</html>

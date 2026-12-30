@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Corner - GCET Jammu</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .student-container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .student-intro {
+            text-align: center;
+            max-width: 820px;
+            margin: 0 auto 35px;
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* Interactive Student Corner Hub */
+        .student-hub {
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            gap: 28px;
+            align-items: start;
+            margin-bottom: 40px;
+        }
+
+        .student-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .tab-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            text-align: left;
+            padding: 16px 18px;
+            background-color: #fff;
+            border: 1px solid #e5e7eb;
+            border-left: 5px solid #961a28;
+            border-radius: 6px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+            color: #333;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15.5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn:hover {
+            background-color: #fff1f1;
+            transform: translateX(4px);
+        }
+
+        .tab-btn.active {
+            background-color: #800000;
+            color: #fff;
+            border-color: #800000;
+            border-left: 5px solid #3d0000;
+        }
+
+        .tab-icon {
+            font-size: 22px;
+            min-width: 28px;
+            text-align: center;
+        }
+
+        /* Dynamic Content Display Card */
+        .student-panel {
+            background-color: #fff;
+            border-radius: 8px;
+            border-top: 4px solid #961a28;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            min-height: 360px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .panel-header h3 {
+            color: #800000;
+            font-size: 22px;
+        }
+
+        .panel-badge {
+            background-color: #f8e8e8;
+            color: #800000;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .info-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .mini-card {
+            background-color: #f8f9fa;
+            padding: 18px;
+            border-radius: 6px;
+            border-left: 4px solid #961a28;
+        }
+
+        .mini-card-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #800000;
+            background-color: #f8e8e8;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .mini-card h4 {
+            color: #800000;
+            font-size: 16.5px;
+            margin-bottom: 6px;
+        }
+
+        .mini-card p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .resource-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .resource-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            font-size: 14.5px;
+            transition: background-color 0.2s ease;
+        }
+
+        .resource-link:hover {
+            background-color: #fff1f1;
+            color: #800000;
+        }
+
+        .resource-tag {
+            font-size: 12px;
+            color: #961a28;
+            background-color: #f8e8e8;
+            padding: 3px 9px;
+            border-radius: 4px;
+        }
+
+        /* Student Portal Banner CTA */
+        .portal-cta-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            padding: 30px 35px;
+            color: #fff;
+            background: linear-gradient(135deg, #800000, #961a28, #b33a45);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.14);
+        }
+
+        .portal-cta-text h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .portal-cta-text p {
+            font-size: 15px;
+            line-height: 1.65;
+            opacity: 0.95;
+            max-width: 650px;
+        }
+
+        @media (max-width: 850px) {
+            .student-hub {
+                grid-template-columns: 1fr;
+            }
+            .info-cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .portal-cta-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .student-container {
+                padding: 25px 15px;
+            }
+            .student-panel {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="https://directorcollegesjk.in/collegepics/f8c920eb-945b-4241-99ac-1ca3b306294d.jpg" alt="GCET Logo" id="logo">
+        <div id="college-name">
+            <h1>Govt. College of Engineering and Technology, Jammu</h1>
+            <p>(Autonomous College)</p>
+            <div class="header-actions" style="align-items: center;">
+                <a href="login.html" class="btn">Student Login</a>
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">&#9790;</button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="faculty.html">Faculty</a></li>
+            <li><a href="students.html" class="active">Students</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="admission.html">Admission</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin_login.php" class="nav-admin-link">Admin Sign In</a></li>
+        </ul>
+    </nav>
+
+    <main class="student-container">
+        <h2 class="page-title">Student Corner</h2>
+        <div class="title-underline"></div>
+
+        <p class="student-intro">
+            Explore official student committees, campus events, committee-led achievements, notices, and student portal services at GCET Jammu.
+        </p>
+
+        <!-- Interactive Student Corner Hub -->
+        <section class="student-hub">
+            <!-- Left Navigation Tabs -->
+            <div class="student-tabs" role="tablist">
+                <button class="tab-btn active" onclick="openTab(event, 'committees')">
+                    <span class="tab-icon">&#127979;</span>
+                    <span>Committees</span>
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'events')">
+                    <span class="tab-icon">&#128197;</span>
+                    <span>Events</span>
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'achievements')">
+                    <span class="tab-icon">&#127942;</span>
+                    <span>Achievements</span>
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'notices')">
+                    <span class="tab-icon">&#128276;</span>
+                    <span>Student Notices</span>
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'links')">
+                    <span class="tab-icon">&#128279;</span>
+                    <span>Important Links</span>
+                </button>
+            </div>
+
+            <!-- Right Content Panel -->
+            <div class="student-panel">
+                <!-- 1. Committees -->
+                <div id="committees" class="tab-content active">
+                    <div class="panel-header">
+                        <h3>Student Committees</h3>
+                        <span class="panel-badge">4 Core Institutional Committees</span>
+                    </div>
+                    <div class="info-cards-grid">
+                        <div class="mini-card">
+                            <span class="mini-card-tag">Innovation &amp; Entrepreneurship</span>
+                            <h4>Startup Cell</h4>
+                            <p>Fosters student entrepreneurship, ideation bootcamps, hackathons, and startup mentorship in collaboration with IIC.</p>
+                        </div>
+                        <div class="mini-card">
+                            <span class="mini-card-tag">Social Service &amp; Outreach</span>
+                            <h4>NSS Committee</h4>
+                            <p>National Service Scheme unit leading community outreach, cleanliness drives, blood donation camps, and civic awareness.</p>
+                        </div>
+                        <div class="mini-card">
+                            <span class="mini-card-tag">Campus Safety &amp; Welfare</span>
+                            <h4>Anti-Ragging Committee</h4>
+                            <p>Ensures a safe, disciplined, and welcoming campus environment for first-year and senior students with zero-tolerance vigilance.</p>
+                        </div>
+                        <div class="mini-card">
+                            <span class="mini-card-tag">Arts, Heritage &amp; Campus Life</span>
+                            <h4>Cultural Committee</h4>
+                            <p>Organizes annual cultural fests, induction celebrations, debates, music, fine arts, and inter-college student showcases.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Events (Aligned to the 4 Committees) -->
+                <div id="events" class="tab-content">
+                    <div class="panel-header">
+                        <h3>Committee Events &amp; Programs</h3>
+                        <span class="panel-badge">2026 Activity Calendar</span>
+                    </div>
+                    <div class="info-cards-grid">
+                        <div class="mini-card">
+                            <span class="mini-card-tag">Startup Cell</span>
+                            <h4>Udyam Jagriti &amp; SIH Prelims</h4>
+                            <p>Entrepreneurship awareness drive, startup pitch workshops, and internal Smart India Hackathon team selection rounds.</p>
+                        </div>
+                        <div class="mini-card">
+                            <span class="mini-card-tag">NSS Committee</span>
+                            <h4>Swachhata &amp; Blood Donation Drive</h4>
+                            <p>Campus-to-community cleanliness campaign, tree plantation, and voluntary blood donation camp organized by NSS volunteers.</p>
+                        </div>
+                        <div class="mini-card">
+                            <span class="mini-card-tag">Anti-Ragging Committee</span>
+                            <h4>Anti-Ragging Awareness &amp; Orientation</h4>
+                            <p>Mandatory sensitization sessions during the 2026 Student Induction Programme introducing campus safety guidelines and helpline contacts.</p>
+                        </div>
+                        <div class="mini-card">
+                            <span class="mini-card-tag">Cultural Committee</span>
+                            <h4>Annual Cultural Fest &amp; Induction Gala</h4>
+                            <p>Inter-departmental music, theatre, literary competitions, and welcoming cultural performances for incoming B.Tech batches.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Achievements (Aligned to the 4 Committees) -->
+                <div id="achievements" class="tab-content">
+                    <div class="panel-header">
+                        <h3>Student &amp; Committee Achievements</h3>
+                        <span class="panel-badge">Institutional Highlights</span>
+                    </div>
+                    <div class="info-cards-grid">
+                        <div class="mini-card">
+                            <span class="mini-card-tag">Startup Cell</span>
+                            <h4>National AI &amp; Case Study Finalists</h4>
+                            <p>GCET student innovators represented the institute as finalists in national AI strategy competitions and inter-university startup challenges.</p>
+                        </div>
+                        <div class="mini-card">
+                            <span class="mini-card-tag">NSS Committee</span>
+                            <h4>UT-Level Social Impact Recognition</h4>
+                            <p>NSS student volunteers recognized for sustained rural literacy, environmental conservation, and public health awareness drives.</p>
+                        </div>
+                        <div class="mini-card">
+                            <span class="mini-card-tag">Anti-Ragging Committee</span>
+                            <h4>100% Ragging-Free Campus Record</h4>
+                            <p>Maintained an exemplary, supportive, and ragging-free academic campus through proactive student-faculty mentoring squads.</p>
+                        </div>
+                        <div class="mini-card">
+                            <span class="mini-card-tag">Cultural Committee</span>
+                            <h4>Inter-College Youth Festival Honors</h4>
+                            <p>Student performers and literary teams secured podium finishes in regional university debates, folk arts, and cultural fests.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Student Notices (Aligned to the 4 Committees + Academics) -->
+                <div id="notices" class="tab-content">
+                    <div class="panel-header">
+                        <h3>Latest Student Notices</h3>
+                        <span class="panel-badge">Official Circulars</span>
+                    </div>
+                    <ul class="notice-list">
+                        <li>
+                            <span class="notice-date">STARTUP CELL</span>
+                            <strong>Innovation &amp; Ideation Workshop:</strong> Student teams are invited to register startup prototypes with the GCET Startup Cell.
+                        </li>
+                        <li>
+                            <span class="notice-date">NSS</span>
+                            <strong>NSS Volunteer Enrollment 2026:</strong> Interested B.Tech students can register for upcoming community outreach and plantation drives.
+                        </li>
+                        <li>
+                            <span class="notice-date">ANTI-RAGGING</span>
+                            <strong>Mandatory Anti-Ragging Undertaking:</strong> All students must ensure their online anti-ragging compliance declaration is submitted.
+                        </li>
+                        <li>
+                            <span class="notice-date">CULTURAL</span>
+                            <strong>Auditions &amp; Event Coordination:</strong> Cultural Committee invites student entries for music, drama, anchoring, and stage management.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 5. Important Links -->
+                <div id="links" class="tab-content">
+                    <div class="panel-header">
+                        <h3>Important Student Links</h3>
+                        <span class="panel-badge">Direct Access</span>
+                    </div>
+                    <div class="resource-links">
+                        <a href="login.html" class="resource-link">
+                            <span>Student Profile &amp; Academic Standing Portal</span>
+                            <span class="resource-tag">Portal Login</span>
+                        </a>
+                        <a href="login.html" class="resource-link">
+                            <span>Current Semester Enrolled Courses &amp; Grades</span>
+                            <span class="resource-tag">Portal Login</span>
+                        </a>
+                        <a href="contact.html" class="resource-link">
+                            <span>Anti-Ragging &amp; Campus Administration Helpline</span>
+                            <span class="resource-tag">Contact</span>
+                        </a>
+                        <a href="admission.html" class="resource-link">
+                            <span>Online Student Admission Form</span>
+                            <span class="resource-tag">Admissions</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Portal Call-To-Action Banner -->
+        <section class="portal-cta-banner">
+            <div class="portal-cta-text">
+                <h3>Access Your Student Dashboard</h3>
+                <p>
+                    Sign in to view your verified student profile, cumulative GPA &amp; earned credits, and current semester courses with assigned faculty instructors.
+                </p>
+            </div>
+            <a href="login.html" class="btn" style="background-color: #ffffff; color: #800000; padding: 12px 24px; white-space: nowrap;">
+                Login to Student Portal
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 GCET Jammu. All Rights Reserved.
+    </footer>
+
+    <script>
+        function openTab(evt, tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+            contents.forEach(c => c.classList.remove('active'));
+            buttons.forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+    </script>
+    <script src="js/validation.js"></script>
+</body>
+</html>
