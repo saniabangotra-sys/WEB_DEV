@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopKart | Contact Us</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="contact">
+
+  <!-- Navbar loaded dynamically from js/script.js -->
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <section class="container section">
+      <p class="eyebrow">Get In Touch</p>
+      <h1 style="margin-bottom: 20px;">Contact Us</h1>
+
+      <div class="two-col-layout" style="grid-template-columns: 1fr 1.3fr;">
+        <div class="box-card">
+          <h2>Store Information</h2>
+          <p style="color: var(--muted); margin: 10px 0;">Have a question about an order or product? Reach out to our team.</p>
+          <p style="margin-top: 14px;"><strong>Address:</strong><br>ShopKart Office, Jammu, J&K, India</p>
+          <p style="margin-top: 14px;"><strong>Email:</strong><br>support@shopkart.example</p>
+          <p style="margin-top: 14px;"><strong>Phone:</strong><br>+91 98765 43210</p>
+        </div>
+
+        <form class="box-card form-box" id="contactForm" action="contact.php" method="POST">
+          <h2>Send a Message</h2>
+          <div class="form-row">
+            <label class="form-field">Full Name *
+              <input type="text" name="name" required placeholder="Your name">
+            </label>
+            <label class="form-field">Email Address *
+              <input type="email" name="email" required placeholder="you@example.com">
+            </label>
+          </div>
+          <label class="form-field">Subject *
+            <input type="text" name="subject" required placeholder="Order enquiry / Product question">
+          </label>
+          <label class="form-field">Message *
+            <textarea name="message" rows="4" required placeholder="Write your message here..."></textarea>
+          </label>
+          <p class="success-text" id="contactFeedback"></p>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer loaded dynamically from js/script.js -->
+  <footer class="site-footer" id="siteFooter"></footer>
+
+</body>
+</html>

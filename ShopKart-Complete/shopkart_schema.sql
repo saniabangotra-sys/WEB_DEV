@@ -1,0 +1,50 @@
+CREATE DATABASE IF NOT EXISTS shopkart_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE shopkart_db;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  phone VARCHAR(15) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('customer', 'admin') DEFAULT 'customer',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  brand VARCHAR(80) NOT NULL,
+  category VARCHAR(60) NOT NULL,
+  price INT NOT NULL,
+  old_price INT NOT NULL,
+  stock INT NOT NULL DEFAULT 10,
+  rating DECIMAL(2,1) DEFAULT 4.5,
+  tag VARCHAR(40) DEFAULT 'New',
+  image VARCHAR(255) DEFAULT 'images/product-01.jpg',
+  description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  order_code VARCHAR(30) NOT NULL UNIQUE,
+  user_id INT NOT NULL,
+  customer_name VARCHAR(100) NOT NULL,
+  phone VARCHAR(15) NOT NULL,
+  email VARCHAR(120) NOT NULL,
+  address TEXT NOT NULL,
+  payment_method VARCHAR(30) NOT NULL,
+  total_amount INT NOT NULL,
+  status VARCHAR(30) DEFAULT 'Processing',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(120) NOT NULL,
+  subject VARCHAR(150) NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

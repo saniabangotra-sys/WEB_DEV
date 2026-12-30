@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopKart | Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body data-page="home">
+
+  <!-- Navbar loaded dynamically from js/script.js -->
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <!-- Hero Banner Slider -->
+    <section class="container" style="padding-top: 26px;">
+      <div class="hero-slider" id="heroSlider">
+        <div class="hero-slides" id="heroSlides">
+          <!-- Slide 1 -->
+          <div class="hero-slide active">
+            <div>
+              <p class="eyebrow">Everyday Essentials &middot; Better Prices</p>
+              <h1>Good style.<br><span>Great everyday value.</span></h1>
+              <p>Explore thoughtfully picked products across fashion, electronics, footwear, home, and accessories.</p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="products.html" class="btn btn-primary">Shop All Products &rarr;</a>
+                <a href="about.html" class="btn btn-outline">Learn More</a>
+              </div>
+            </div>
+            <div class="hero-img-box">
+              <img src="images/product-03.jpg" alt="ShopKart Featured Headphones">
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="hero-slide">
+            <div>
+              <p class="eyebrow">Fashion &amp; Daily Wear</p>
+              <h1>Clean layers.<br><span>All-day comfort.</span></h1>
+              <p>Breathable combed-cotton tees, twill overshirts, chinos, and knitwear built for effortless styling.</p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="products.html?category=Fashion" class="btn btn-primary">Shop Fashion &rarr;</a>
+                <a href="products.html" class="btn btn-outline">Browse Catalogue</a>
+              </div>
+            </div>
+            <div class="hero-img-box">
+              <img src="images/product-09.jpg" alt="Casual Overshirt">
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="hero-slide">
+            <div>
+              <p class="eyebrow">StepUp Footwear</p>
+              <h1>Light steps.<br><span>Built to move.</span></h1>
+              <p>From cushioned everyday sneakers and canvas shoes to trail trainers and cork footbed sandals.</p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="products.html?category=Footwear" class="btn btn-primary">Shop Footwear &rarr;</a>
+                <a href="products.html" class="btn btn-outline">View All</a>
+              </div>
+            </div>
+            <div class="hero-img-box">
+              <img src="images/product-05.jpg" alt="Everyday Sneakers">
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="hero-slide">
+            <div>
+              <p class="eyebrow">Home &amp; Workspace</p>
+              <h1>Warm spaces.<br><span>Smarter desks.</span></h1>
+              <p>Minimalist study lamps, hand-glazed ceramic mugs, throw blankets, and desk organizers.</p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="products.html?category=Home" class="btn btn-primary">Shop Home &rarr;</a>
+                <a href="products.html?category=Accessories" class="btn btn-outline">Explore Accessories</a>
+              </div>
+            </div>
+            <div class="hero-img-box">
+              <img src="images/product-11.jpg" alt="Desk Lamp">
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Arrow Buttons -->
+        <button type="button" class="slider-arrow prev" id="heroPrev" aria-label="Previous Slide">&lsaquo;</button>
+        <button type="button" class="slider-arrow next" id="heroNext" aria-label="Next Slide">&rsaquo;</button>
+
+        <!-- Slider Dots -->
+        <div class="slider-dots" id="heroDots">
+          <button type="button" class="slider-dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button type="button" class="slider-dot" data-slide="1" aria-label="Slide 2"></button>
+          <button type="button" class="slider-dot" data-slide="2" aria-label="Slide 3"></button>
+          <button type="button" class="slider-dot" data-slide="3" aria-label="Slide 4"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="container section">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Curated Departments</p>
+          <h2>Shop by Category</h2>
+        </div>
+        <a href="products.html" style="color: var(--accent); font-weight: bold;">View All &rarr;</a>
+      </div>
+      <div class="category-grid five-cols">
+        <a href="products.html?category=Fashion" class="category-card">
+          <img src="images/product-09.jpg" alt="Fashion">
+          <span>Fashion <b>&rarr;</b></span>
+        </a>
+        <a href="products.html?category=Electronics" class="category-card">
+          <img src="images/product-03.jpg" alt="Electronics">
+          <span>Electronics <b>&rarr;</b></span>
+        </a>
+        <a href="products.html?category=Footwear" class="category-card">
+          <img src="images/product-05.jpg" alt="Footwear">
+          <span>Footwear <b>&rarr;</b></span>
+        </a>
+        <a href="products.html?category=Home" class="category-card">
+          <img src="images/product-07.jpg" alt="Home">
+          <span>Home <b>&rarr;</b></span>
+        </a>
+        <a href="products.html?category=Accessories" class="category-card">
+          <img src="images/product-10.jpg" alt="Accessories">
+          <span>Accessories <b>&rarr;</b></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Slider 2: Featured Products Carousel -->
+    <section class="container section" style="padding-top: 10px;">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Top Picks Across Categories</p>
+          <h2>Featured Products</h2>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-carousel-target="featuredProducts" data-dir="-1" aria-label="Slide Left">&larr;</button>
+          <button type="button" class="carousel-btn" data-carousel-target="featuredProducts" data-dir="1" aria-label="Slide Right">&rarr;</button>
+          <a href="products.html" class="btn btn-outline btn-sm">View All</a>
+        </div>
+      </div>
+      <div class="product-carousel" id="featuredProducts"></div>
+    </section>
+
+    <!-- Slider 3: New Arrivals & Everyday Essentials Carousel -->
+    <section class="container section" style="padding-top: 10px;">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Fresh Additions</p>
+          <h2>New Arrivals &amp; Everyday Picks</h2>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-carousel-target="newArrivalsSlider" data-dir="-1" aria-label="Slide Left">&larr;</button>
+          <button type="button" class="carousel-btn" data-carousel-target="newArrivalsSlider" data-dir="1" aria-label="Slide Right">&rarr;</button>
+          <a href="products.html" class="btn btn-outline btn-sm">Explore Store</a>
+        </div>
+      </div>
+      <div class="product-carousel" id="newArrivalsSlider"></div>
+    </section>
+  </main>
+
+  <!-- Footer loaded dynamically from js/script.js -->
+  <footer class="site-footer" id="siteFooter"></footer>
+
+</body>
+</html>
