@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Faculty - GCET Jammu</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .faculty-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .faculty-intro {
+            max-width: 800px;
+            margin: 0 auto 35px;
+            text-align: center;
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        .faculty-card {
+            background-color: #fff;
+            padding: 25px 20px;
+            text-align: center;
+            border-radius: 10px;
+            border-bottom: 4px solid #961a28;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .faculty-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .faculty-avatar {
+            width: 115px;
+            height: 115px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background-color: #f8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 3px solid #961a28;
+            color: #961a28;
+            font-size: 55px;
+        }
+        .faculty-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .faculty-card h3 {
+            color: #333;
+            font-size: 19px;
+            margin: 0 0 10px;
+        }
+        .faculty-card p {
+            color: #800000;
+            font-size: 15px;
+            margin: 0;
+            line-height: 1.6;
+        }
+        .faculty-label {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background-color: #f8e8e8;
+            color: #800000;
+            font-size: 13px;
+        }
+        .faculty-note {
+            text-align: center;
+            margin-top: 35px;
+            color: #666;
+            line-height: 1.7;
+        }
+        @media (max-width: 850px) {
+            .faculty-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+        @media (max-width: 500px) {
+            .faculty-container {
+                padding: 25px 15px;
+            }
+            .faculty-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="https://directorcollegesjk.in/collegepics/f8c920eb-945b-4241-99ac-1ca3b306294d.jpg" alt="GCET Logo" id="logo">
+        <div id="college-name">
+            <h1>Govt. College of Engineering and Technology, Jammu</h1>
+            <p>(Autonomous College)</p>
+            <div class="header-actions" style="align-items: center;">
+                <a href="login.html" class="btn">Student Login</a>
+                <button type="button" id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()" title="Switch to Dark Mode" aria-label="Switch to Dark Mode">&#9790;</button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="faculty.html" class="active">Faculty</a></li>
+            <li><a href="students.html">Students</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="admission.html">Admission</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin_login.php" class="nav-admin-link">Admin Sign In</a></li>
+        </ul>
+    </nav>
+
+    <main class="faculty-container">
+        <h2 class="page-title">Our Faculty</h2>
+        <div class="title-underline"></div>
+
+        <p class="faculty-intro">
+            Meet the faculty members of Government College of Engineering and Technology, Jammu. Our faculty supports students in academic learning, technical development, research, and professional growth.
+        </p>
+
+        <div class="faculty-grid">
+            <div class="faculty-card">
+                <div class="faculty-avatar">
+                    <img
+                        src="https://gcetj.ac.in/images/principal.png"
+                        alt="Principal of GCET Jammu"
+                        onerror="this.style.display='none'; this.parentElement.innerHTML='&#128100;';"
+                    >
+                </div>
+                <h3>Dr. Sameru Sharma</h3>
+                <p>Principal</p>
+                <span class="faculty-label">College Administration</span>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-avatar">
+                    <img
+                        src="https://gcetj.ac.in/facultyphoto/simmi.jpg"
+                        alt="Head of Department - CSE"
+                        onerror="this.style.display='none'; this.parentElement.innerHTML='&#128100;';"
+                    >
+                </div>
+                <h3>Dr. Simmi Dutta</h3>
+                <p>Head of Department</p>
+                <span class="faculty-label">CSE Department</span>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-avatar">
+                    <img
+                        src="https://www.yawar.in/profile.jpg"
+                        alt="Er. Yawar Azad"
+                        onerror="this.style.display='none'; this.parentElement.innerHTML='&#128100;';"
+                    >
+                </div>
+                <h3>Er. Yawar Azad</h3>
+                <p>Web Development</p>
+                <span class="faculty-label">CSE Department</span>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-avatar">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHMcLJgX691BjwiECMBLZvXqXI_aYSgKaT3AAuQIp4BA&s"
+                        alt="Er. Tawqeer Ul Islam"
+                        onerror="this.style.display='none'; this.parentElement.innerHTML='&#128100;';"
+                    >
+                </div>
+                <h3>Er. Tawqeer Ul Islam</h3>
+                <p>Object Oriented Programming</p>
+                <span class="faculty-label">CSE Department</span>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-avatar">
+                    <img
+                        src="https://gcetj.ac.in/facultyphoto/bhawna.jpg" 
+                        alt="Prof. Bhawna Sharma"
+                        onerror="this.style.display='none'; this.parentElement.innerHTML='&#128100;';"
+                    >
+                </div>
+                <h3>Prof. Bhawna Sharma</h3>
+                <p>Startup Cell</p>
+                <span class="faculty-label">CSE Department</span>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-avatar">
+                    <img
+                        src=https://gcetj.ac.in/facultyphoto/sheetal.jpg
+                        alt= "Er. Sheetal Gandotra"
+                        onerror="this.style.display='none'; this.parentElement.innerHTML='&#128100;';"
+                    >
+                </div>
+                <h3>Er. Sheetal Gandotra</h3>
+                <p>Associate Professor</p>
+                <span class="faculty-label">CSE Department</span>
+            </div>
+        </div>
+
+        <p class="faculty-note">
+            For the latest faculty details and departmental information, please refer to the college's official resources.
+        </p>
+    </main>
+
+    <footer>
+        &copy; 2026 GCET Jammu. All Rights Reserved.
+    </footer>
+    <script src="js/validation.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+You
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty - GCET Jammu</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body> 
+<header>
+<div class="header-wrapper">
+<div class="header-logo">
+<img src="https://directorcollegesjk.in/collegepics/f8c920eb-945b-4241-99ac-1ca3b306294d.jpg" alt="collegelogo">
+</div>
+<div class="head">
+<h1>Govt. College of Engineering and <br>Technology , Jammu </h1>
+<h2>(Autonomous College)</h2>
+<button type="button" id="theme-toggle" aria-label="Toggle theme">
+<i class="fa-solid fa-moon"></i>
+</button>
+</div>
+</div>
+<nav class="navbar">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="faculty.html">Faculty</a></li>
+<li><a href="students.html">Students</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="admission.html">Admission</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a class="login-button" href="login.php">Login</a></li>
+</ul> 
+
+</nav>
+</header>
+<main>
+<div class="about-content">
+<h1>Our Faculty</h1>
+<div class="title-line"></div>
+<section class="photo">
+<div class="faculty-box">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrSIz5VeaFrt4llLia_hMNYpRL5J31EsrCO_UYs9RwEtKZBQqmhabTexo&s=10" alt="Faculty Member">
+<h3> PROF.SIMMI DUTTA</h3>
+<p>PROFESSOR & HEAD</p>
+</div>
+<div class="faculty-box">
+<img src="https://gcetj.ac.in/facultyphoto/bhawna.jpg" alt="Faculty Member">
+<h3>PROF. BHAWNA SHARMA </h3>
+<p>PROFESSOR</p>
+</div>
+<div class="faculty-box">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoi819DNH6FBS1_IESY2tVvEiJh0RUzpI9Yqs9SdojfadlTT3aL75bEdYC&s=10" alt="Faculty Member">
+<h3>ER.NEERAJ DUBEY</h3>
+<p>PROFESSOR</p>
+</div>
+<div class="faculty-box">
+<img src="https://gcetj.ac.in/facultyphoto/sheetal.jpg" alt="Faculty Member">
+<h3>MS.SHEETAL GANDOTRA</h3>
+<p>ASSOCIATE PROFESSOR</p>
+</div>
+<div class="faculty-box">
+<img src="https://www.yawar.in/profile.jpg" alt="Faculty Member">
+<h3>ER. YAWAR AZAD </h3>
+<p>ASSOCIATE PROFESSOR</p>
+</div>
+<div class="faculty-box">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHMcLJgX691BjwiECMBLZvXqXI_aYSgKaT3AAuQIp4BA&s" alt="Faculty Member">
+<h3>ER.TAWQEER UL ISLAM</h3>
+<p>ASSOCIATE PROFESSOR</p>
+</div>
+</section>
+</div>
+</main>
+<footer>
+<p id="footer"> &copy;2026 GCET Jammu .All rights are Reserved</p>
+</footer> 
+<script src="script.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
